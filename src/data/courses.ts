@@ -138,7 +138,7 @@ export const courses: Course[] = [
   { slug: 'yugyosen-solo', group: 'yugyosen', name: '沖釣りフィッシング体験ツアー', tag: 'FISHING', tagline: '漁師ガイドと、本気の海釣り',
     summary: '久米島沖で本格的な船釣りに挑戦。漁師ガイドが同行。',
     detail: '漁師の経験を持つガイドが、その日の潮の流れや天候にあわせてベストな釣り場へご案内。久米島近海の五目釣りから、大物を狙う外洋の釣りまで、本格的な船釣りを体験できます。道具のレンタルもあるので手ぶらでOK。釣った魚は、持ち帰りやお店での調理のご相談も可能です。',
-    highlights: ['漁師ガイド同行', '本格船釣り', '道具レンタルあり', '4時間'], duration: '4時間', price: '¥20,000 / 1名', popular: true, duotone: 'deep', image: '/images/courses/fish-main.webp',
+    highlights: ['漁師ガイド同行', '本格船釣り', '道具レンタルあり', '4時間'], duration: '4時間', price: '¥30,000 / 1名', popular: true, duotone: 'deep', image: '/images/courses/fish-main.webp',
     gallery: ['/images/courses/fish-main.webp', '/images/courses/fish-4.webp', '/images/courses/fish-8.webp', '/images/courses/fish-2.webp', '/images/courses/fish-9.webp', '/images/courses/fish-5.webp', '/images/courses/fish-10.webp'] },
   { slug: 'yugyosen-charter', group: 'yugyosen', name: '貸切チャーターフィッシングツアー', tag: 'FISHING', tagline: '船を貸し切って、仲間と',
     summary: '仲間や家族だけで楽しむ、完全貸切の船釣りプラン。',
