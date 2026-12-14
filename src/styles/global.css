@@ -66,6 +66,14 @@ textarea:focus-visible, select:focus-visible {
   }
   .watermark-light { color: rgba(255, 255, 255, 0.14); }
 
+  /* 区切り線を画面の端から端まで引く（.wrap の中でも使える） */
+  .rule-full, .rule-full-bold { position: relative; }
+  .rule-full::before, .rule-full-bold::before {
+    content: ''; position: absolute; top: 0; left: 50%; width: 100vw; margin-left: -50vw;
+    border-top: 1px solid theme('colors.line');
+  }
+  .rule-full-bold::before { border-top: 2px solid theme('colors.ink'); }
+
   /* 画面幅いっぱいに広げる（.wrap の外で使う） */
   .fullbleed {
     @apply relative left-1/2 right-1/2 w-screen;

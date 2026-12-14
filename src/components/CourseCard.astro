@@ -14,7 +14,7 @@ const tone: Record<Course['duotone'], string> = {
 const pos = course.imagePos ?? 'center 40%';
 ---
 {/* ===== モバイル：ツアー名をカードの外に（グループと統一） ===== */}
-<a href={`/courses/${course.slug}`} class="group block border-t border-line pt-6 sm:hidden">
+<a href={`/courses/${course.slug}`} class="rule-full group block pt-6 sm:hidden">
   <PlanHeading tag={course.tag} name={course.name} tagline={course.tagline} popular={course.popular} />
   <div class="overflow-hidden rounded-2xl border border-line bg-card">
     <div class="relative h-52 overflow-hidden">

@@ -16,7 +16,7 @@ const fromPrice = prices.length ? Math.min(...prices) : null;
 const bodyId = `grp-${group.slug}`;
 ---
 {/* ===== モバイル：ツアー名を枠の外に出し、すぐ1画面=1カードの横スワイプ ===== */}
-<div class="border-t border-line pt-6 sm:hidden">
+<div class="rule-full pt-6 sm:hidden">
   <PlanHeading tag={group.tag} name={group.name} tagline={group.tagline} count={n} />
 
   <p class="mb-2 flex items-center gap-1.5 text-[11px] tracking-wide2 text-inksoft">
