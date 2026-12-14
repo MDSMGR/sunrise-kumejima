@@ -70,9 +70,9 @@ textarea:focus-visible, select:focus-visible {
   .rule-full, .rule-full-bold { position: relative; }
   .rule-full::before, .rule-full-bold::before {
     content: ''; position: absolute; top: 0; left: 50%; width: 100vw; margin-left: -50vw;
-    border-top: 1px solid theme('colors.line');
+    border-top: 1px solid theme('colors.sea');
   }
-  .rule-full-bold::before { border-top: 2px solid theme('colors.ink'); }
+  .rule-full-bold::before { border-top: 3px solid theme('colors.sea'); }
 
   /* 画面幅いっぱいに広げる（.wrap の外で使う） */
   .fullbleed {
@@ -85,7 +85,7 @@ textarea:focus-visible, select:focus-visible {
   .kicker {
     @apply flex items-center gap-3;
   }
-  .kicker .bar { @apply h-px w-9 bg-ember/60; }
+  .kicker .bar { @apply h-0.5 w-9 bg-sea; }
   .kicker .txt { @apply font-mincho text-inksoft; font-size: 14px; letter-spacing: 0.18em; }
 
   .btn {

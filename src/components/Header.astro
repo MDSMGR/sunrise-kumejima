@@ -59,10 +59,10 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
 </script>
 
 <style>
-  /* 常にクリーム色（開いた瞬間から表示）。
+  /* 常に白（開いた瞬間から表示）。下線はオレンジ。
      モバイルのスクロール描画負荷を避けるため backdrop-filter は使わず不透明寄りに */
   #site-header {
-    background: rgba(247,239,219,0.97);
-    box-shadow: 0 1px 0 rgba(47,36,25,0.08);
+    background: #fff;
+    border-bottom: 3px solid #E8821C;
   }
 </style>
