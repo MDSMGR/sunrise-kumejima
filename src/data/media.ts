@@ -23,5 +23,5 @@ export const galleryPool = [
   '/images/courses/snorkel-1.webp', '/images/courses/snorkel-5.webp',
   '/images/courses/cruising-1.webp', '/images/courses/cruising-5.webp', '/images/courses/cruising-6.webp',
   '/images/courses/trekking-1.webp', '/images/courses/trekking-7.webp',
-  '/images/courses/stargazing-4.webp', '/images/courses/fish-1.webp',
+  '/images/courses/stargazing-4.webp', '/images/courses/fish-main.webp',
 ];
