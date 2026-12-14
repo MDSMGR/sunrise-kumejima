@@ -1,0 +1,101 @@
+---
+// チラシと同じ構成：おすすめツアー → 人気ランキング → 船長イチ推し → ゆったり過ごせるツアー
+import { courses } from '../data/courses';
+const by = (slug: string) => courses.find((c) => c.slug === slug)!;
+
+const pick = by('hatenohama-full');
+const ranking = [
+  { c: by('snorkel'), name: 'シュノーケリングツアー', copy: '色とりどりの魚と出会える海の楽園へ。' },
+  { c: by('sup-taiken'), name: '体験SUPツアー', copy: '海の上をゆったり進む、人気のアクティビティ。' },
+  { c: by('hikyo'), name: '秘境探検ツアー', copy: '久米島の秘境を巡る、自然と冒険のひととき。' },
+];
+const fishing = by('yugyosen-solo');
+const relax = [
+  { c: by('cruising'), name: 'サンセットクルージング' },
+  { c: by('stargazing'), name: '久米島星空フォトツアー' },
+];
+const yen = (p?: string) => (p ?? '').replace(/\s*\/.*$/, '');
+const medal = ['#D9A532', '#A9A9A9', '#B87333'];
+---
+<div class="space-y-14 sm:space-y-20">
+  <!-- おすすめツアー -->
+  <a href={`/courses/${pick.slug}`} class="group block overflow-hidden rounded-3xl border-2 border-sun bg-card shadow-soft">
+    <div class="grid md:grid-cols-2">
+      <div class="relative h-60 overflow-hidden sm:h-80 md:h-full">
+        <img src={pick.image} alt={`${pick.name}の様子`} class="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy" />
+        <span class="absolute left-4 top-4 rounded-full bg-ember px-4 py-1.5 text-xs font-bold tracking-wide2 text-white shadow-soft">おすすめツアー</span>
+      </div>
+      <div class="flex flex-col justify-center p-6 sm:p-10">
+        <p class="font-mincho text-sm text-ember">{pick.tagline}</p>
+        <h3 class="mt-2 font-mincho text-2xl leading-snug text-ink sm:text-3xl">はての浜<br>完全満喫プレミアムツアー</h3>
+        <p class="mt-3 text-[15px] font-medium text-inksoft">はての浜 渡船 ＋ シュノーケリング ＋ SUP</p>
+        <div class="mt-5 flex items-baseline gap-4">
+          <span class="text-sm text-inksoft">{pick.duration}</span>
+          <span class="font-mincho text-3xl font-semibold text-sun sm:text-4xl">{yen(pick.price)}<small class="ml-1 text-xs text-inksoft">（税込）</small></span>
+        </div>
+        <span class="mt-6 inline-flex font-fraunces italic text-sun">詳しく見る →</span>
+      </div>
+    </div>
+  </a>
+
+  <div class="grid grid-cols-1 gap-14 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-10">
+    <!-- 人気ランキング -->
+    <div class="min-w-0">
+      <h3 class="text-center font-mincho text-2xl text-ember sm:text-3xl">人気のツアーランキング</h3>
+      <ol class="mt-6 space-y-4">
+        {ranking.map((r, i) => (
+          <li>
+            <a href={`/courses/${r.c.slug}`} class="group flex gap-4 overflow-hidden rounded-2xl border border-line bg-card p-3 transition-shadow hover:shadow-soft">
+              <div class="relative h-28 w-36 flex-none overflow-hidden rounded-xl sm:h-32 sm:w-44">
+                <img src={r.c.image} alt={`${r.name}の様子`} class="h-full w-full object-cover" loading="lazy" />
+                <span class="absolute left-1.5 top-1.5 grid h-8 w-8 place-items-center rounded-full text-sm font-bold text-white shadow-soft" style={`background:${medal[i]}`}>{i + 1}</span>
+              </div>
+              <div class="min-w-0 py-1">
+                <p class="font-mincho text-lg text-ink">{r.name}</p>
+                <p class="mt-1 text-[13px] leading-relaxed text-inksoft">{r.copy}</p>
+                <p class="mt-2 text-sm"><span class="text-inksoft">{r.c.duration}</span><span class="ml-3 font-mincho text-xl font-semibold text-sun">{yen(r.c.price)}</span></p>
+              </div>
+            </a>
+          </li>
+        ))}
+      </ol>
+    </div>
+
+    <div class="min-w-0 space-y-12">
+      <!-- 船長イチ推し -->
+      <div>
+        <p class="text-center text-xs font-bold tracking-wide2 text-ember">船長イチ推し！</p>
+        <h3 class="mt-1 text-center font-mincho text-2xl text-ember sm:text-3xl">手ぶらフィッシング</h3>
+        <p class="mt-2 text-center text-[13px] text-inksoft">釣った魚は系列カフェで味わえます。</p>
+        <a href={`/courses/${fishing.slug}`} class="group mt-5 flex gap-4 overflow-hidden rounded-2xl border border-line bg-card p-3 transition-shadow hover:shadow-soft">
+          <div class="h-28 w-36 flex-none overflow-hidden rounded-xl sm:h-32 sm:w-44">
+            <img src={fishing.image} alt="沖釣りフィッシング体験の様子" class="h-full w-full object-cover" style={`object-position:${fishing.imagePos ?? 'center 40%'}`} loading="lazy" />
+          </div>
+          <div class="min-w-0 py-1">
+            <p class="font-mincho text-lg text-ink">沖釣りフィッシング体験</p>
+            <p class="mt-1 text-[13px] leading-relaxed text-inksoft">道具はすべてご用意！初心者でも楽しめる本格フィッシング。</p>
+            <p class="mt-2 text-sm"><span class="text-inksoft">{fishing.duration}</span><span class="ml-3 font-mincho text-xl font-semibold text-sun">{yen(fishing.price)}</span></p>
+          </div>
+        </a>
+      </div>
+
+      <!-- ゆったり過ごせるツアー -->
+      <div>
+        <h3 class="text-center font-mincho text-2xl text-ember sm:text-3xl">ゆったり過ごせるツアー</h3>
+        <div class="mt-5 grid grid-cols-2 gap-3">
+          {relax.map((r) => (
+            <a href={`/courses/${r.c.slug}`} class="group overflow-hidden rounded-2xl border border-line bg-card transition-shadow hover:shadow-soft">
+              <div class="h-28 overflow-hidden sm:h-36">
+                <img src={r.c.image} alt={`${r.name}の様子`} class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy" />
+              </div>
+              <div class="p-3">
+                <p class="font-mincho text-[15px] leading-snug text-ink">{r.name}</p>
+                <p class="mt-1 text-sm"><span class="text-inksoft">{r.c.duration}</span><span class="ml-2 font-mincho text-lg font-semibold text-sun">{yen(r.c.price)}</span></p>
+              </div>
+            </a>
+          ))}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
