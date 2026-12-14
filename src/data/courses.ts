@@ -13,6 +13,7 @@ export type Course = {
   price?: string;       // 料金（例: '¥20,000 / 1名'）
   duration?: string;    // 所要時間（例: '約2時間'）
   popular?: boolean;    // 「一番人気」として目立たせる
+  premium?: boolean;    // 特別プラン（濃色・金の装飾で別格に見せる）
   imagePos?: string;    // カード画像の表示位置（object-position）。顔切れ防止など
 };
 
@@ -61,10 +62,10 @@ export const groups: Group[] = [
   { slug: 'trekking', name: 'トレッキング・秘境ツアー', tag: 'ADVENTURE', tagline: 'ガイドとしか行けない秘境へ',
     summary: '車で巡る絶景ツアーと秘境探検の2プラン。', image: G.trek,
     members: ['hikyo', 'trekking-basic'] },
-  { slug: 'yugyosen', name: '遊漁船', tag: 'FISHING', tagline: '漁師ガイドと、本気の海釣り',
-    summary: '沖釣り体験と貸切チャーターの2プランからお選びいただけます。', image: '/images/courses/yugyosen-main.webp',
+  { slug: 'yugyosen', name: 'フィッシング', tag: 'FISHING', tagline: '船でも岸でも、久米島の釣り',
+    summary: '沖釣り・貸切チャーター・陸釣りの3プランからお選びいただけます。', image: '/images/courses/yugyosen-main.webp',
     imagePos: 'center 40%',
-    members: ['yugyosen-solo', 'yugyosen-charter'] },
+    members: ['yugyosen-solo', 'yugyosen-charter', 'okazuri'] },
 ];
 
 export const courses: Course[] = [
@@ -91,7 +92,7 @@ export const courses: Course[] = [
     detail: 'SUPで無人島を目指し、上陸してからは透明度抜群の海でシュノーケリング。手つかずの砂浜と珊瑚礁を、まるで貸切のような静けさのなかで満喫できる冒険ツアーです。この海のいちばんの魅力は、ウミガメとの遭遇率がおよそ90%と高いこと。すぐそばをゆうゆうと泳ぐ姿に、きっと歓声が上がります。SUPもシュノーケルも一度に楽しみたい、欲張りな方にぴったりの一番人気プランです。',
     highlights: ['ウミガメ遭遇率90%', 'SUP＋シュノーケル', '無人島上陸', '120分'], duration: '120分', price: '¥12,000 / 1名', duotone: 'gold', image: '/images/courses/mujinto-1.webp',
     gallery: ['/images/courses/mujinto-1.webp', '/images/courses/mujinto-2.webp', '/images/courses/mujinto-3.webp', '/images/courses/mujinto-4.webp', '/images/courses/mujinto-5.webp', '/images/courses/mujinto-6.webp', '/images/courses/mujinto-7.webp', '/images/courses/mujinto-8.webp'] },
-  { slug: 'hatenohama-full', group: 'hama', name: 'はての浜完全満喫プレミアムツアー', tag: 'BEST VIEW', tagline: '渡船・SUP・シュノーケル、全部',
+  { slug: 'hatenohama-full', group: 'hama', name: 'はての浜完全満喫プレミアムツアー', premium: true, tag: 'PREMIUM', tagline: '渡船・SUP・シュノーケル、全部',
     summary: '渡船・SUP・シュノーケルを一度に楽しむ、いちばん贅沢なフルコース。',
     detail: 'どこまでも続く真っ白な砂浜と、360度を海に囲まれた久米島随一の絶景「はての浜」。渡船で砂州へ上陸し、SUPで遠浅の海を進み、シュノーケルで色鮮やかな魚たちと泳ぐ——久米島の海の魅力をこの一日にすべて詰め込んだ、最上級のフルコースです。時間をたっぷり使って、はての浜を心ゆくまで味わいたい方に。',
     highlights: ['渡船・SUP・シュノーケル', 'はての浜上陸', '180分たっぷり'], duration: '180分', price: '¥18,000 / 1名', duotone: 'gold', image: '/images/courses/hama-full-1.webp',
@@ -145,7 +146,7 @@ export const courses: Course[] = [
     detail: '船をまるごと貸し切って、気の合う仲間やご家族だけで楽しむ釣りプラン。まわりを気にせず、自分たちのペースで竿を出せます。漁師ガイドがその日いちばんのポイントへご案内。初心者から経験者まで一緒に楽しめる、特別な釣行です。',
     highlights: ['完全貸切', 'グループ向け', '漁師ガイド同行', '4時間'], duration: '4時間', price: '¥60,000 / 貸切', duotone: 'deep', image: '/images/courses/fish-6.webp',
     gallery: ['/images/courses/fish-6.webp', '/images/courses/fish-7.webp', '/images/courses/fish-9.webp', '/images/courses/okazuri-2.webp', '/images/courses/okazuri-4.webp', '/images/courses/okazuri-3.webp', '/images/courses/fish-5.webp', '/images/courses/fish-10.webp'] },
-  { slug: 'okazuri', name: '気軽に楽しむ陸釣り体験ツアー', tag: 'FISHING', tagline: '気軽に、岸から一匹',
+  { slug: 'okazuri', group: 'yugyosen', name: '気軽に楽しむ陸釣り体験ツアー', tag: 'FISHING', tagline: '気軽に、岸から一匹',
     summary: '船に乗らず、岸から手軽に。初心者やお子さま連れにも。',
     detail: '船に乗らず、岸から気軽に楽しめる釣り体験。船が苦手な方や、小さなお子さま連れのご家族にもぴったりです。難しい道具は不要、ガイドが釣り方をやさしくレクチャーします。何が釣れるかは久米島の海しだい。のんびりと「島時間」を楽しみましょう。',
     highlights: ['初心者・家族歓迎', '船が苦手でも', '2時間'], duration: '2時間', price: '¥8,000 / 1名', duotone: 'shallow', image: '/images/courses/fish-3.webp', imagePos: 'center 45%',
@@ -159,8 +160,8 @@ export const courses: Course[] = [
 ];
 
 // トップレベルの並び順（グループ slug or 単体コース slug）
-// 表示順: 複数プランのグループを先に（SUP→はての浜→トレッキング→遊漁船）、単体プランを後に
-const ORDER = ['sup', 'hama', 'trekking', 'yugyosen', 'snorkel', 'stargazing', 'cruising', 'okazuri', 'full-day'];
+// 表示順: 複数プランのグループを先に（SUP→はての浜→トレッキング→フィッシング）、単体プランを後に
+const ORDER = ['sup', 'hama', 'trekking', 'yugyosen', 'snorkel', 'stargazing', 'cruising', 'full-day'];
 
 export type MenuItem =
   | { kind: 'group'; group: Group }

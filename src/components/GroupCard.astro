@@ -16,7 +16,7 @@ const fromPrice = prices.length ? Math.min(...prices) : null;
 const bodyId = `grp-${group.slug}`;
 ---
 {/* ===== モバイル：ツアー名を枠の外に出し、すぐ1画面=1カードの横スワイプ ===== */}
-<div class="sm:hidden">
+<div class="border-t border-line pt-6 sm:hidden">
   <PlanHeading tag={group.tag} name={group.name} tagline={group.tagline} count={n} />
 
   <p class="mb-2 flex items-center gap-1.5 text-[11px] tracking-wide2 text-inksoft">
@@ -27,23 +27,18 @@ const bodyId = `grp-${group.slug}`;
   <div data-swipe class="course-swipe -mx-6 flex snap-x snap-mandatory gap-3 overflow-x-auto px-6 pb-1">
     {members.map((m) => (
       <a href={`/courses/${m.slug}`}
-         class:list={['shrink-0 basis-[86%] snap-start overflow-hidden rounded-2xl bg-card', m.popular ? 'border-2 border-sun' : 'border border-line']}>
+         class:list={['shrink-0 basis-[86%] snap-start overflow-hidden rounded-2xl', m.premium ? 'border-2 border-[#C9A045] bg-ink' : 'border border-line bg-card']}>
         <div class="relative h-44 overflow-hidden">
           <img src={m.image} alt={m.name} class="h-full w-full object-cover" style={`object-position:${m.imagePos ?? 'center 40%'}`} loading="lazy" />
-          {m.popular && (
-            <span class="absolute left-3 top-3 inline-flex items-center gap-1 rounded-full bg-sun px-2.5 py-0.5 text-[10px] font-bold text-white shadow-soft">
-              <svg class="h-2.5 w-2.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.1 6.6.8-4.9 4.5 1.3 6.5L12 17.8 5.9 20.4l1.3-6.5L2.3 8.9l6.6-.8z"/></svg>
-              一番人気
-            </span>
-          )}
+          {m.premium && <span class="absolute left-3 top-3 inline-flex items-center gap-1 rounded-sm bg-gradient-to-r from-[#C9A045] to-[#F1D58A] px-2.5 py-0.5 text-[10px] font-bold tracking-[0.2em] text-ink shadow-soft">PREMIUM</span>}
         </div>
         <div class="p-4">
-          <span class="block font-mincho text-lg leading-snug text-ink line-clamp-2">{m.name}</span>
-          <span class="mt-1 block truncate text-xs text-inksoft">{m.tagline}</span>
+          <span class:list={['block font-mincho text-lg leading-snug line-clamp-2', m.premium ? 'text-white' : 'text-ink']}>{m.name}</span>
+          <span class:list={['mt-1 block truncate text-xs', m.premium ? 'text-white/70' : 'text-inksoft']}>{m.tagline}</span>
           {(m.price || m.duration) && (
-            <span class="mt-2 block text-[13px] text-ember">{[m.duration, m.price].filter(Boolean).join(' ・ ')}</span>
+            <span class:list={['mt-2 block text-[13px]', m.premium ? 'text-[#F1D58A]' : 'text-ember']}>{[m.duration, m.price].filter(Boolean).join(' ・ ')}</span>
           )}
-          <span class="mt-2.5 inline-flex items-center gap-1 text-sm text-sun">詳細へ →</span>
+          <span class:list={['mt-2.5 inline-flex items-center gap-1 text-sm', m.premium ? 'text-[#F1D58A]' : 'text-sun']}>詳細へ →</span>
         </div>
       </a>
     ))}
@@ -89,24 +84,21 @@ const bodyId = `grp-${group.slug}`;
             <a href={`/courses/${m.slug}`}
                class:list={[
                  'flex items-center justify-between gap-3 rounded-xl transition-colors',
-                 m.popular
-                   ? 'border-2 border-sun bg-sun/10 px-4 py-3.5 hover:bg-sun/[0.16]'
-                   : 'border border-line bg-paper/60 px-4 py-3 hover:bg-paper',
+                 m.premium
+                   ? 'border-2 border-[#C9A045] bg-ink px-4 py-3.5 hover:bg-ink/90'
+                   : 'border border-line bg-white px-4 py-3 hover:bg-cream',
                ]}>
               <span class="min-w-0">
-                {m.popular && (
-                  <span class="mb-1 inline-flex items-center gap-1 rounded-full bg-sun px-2 py-0.5 text-[10px] font-bold text-white">
-                    <svg class="h-2.5 w-2.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.1 6.6.8-4.9 4.5 1.3 6.5L12 17.8 5.9 20.4l1.3-6.5L2.3 8.9l6.6-.8z"/></svg>
-                    一番人気
-                  </span>
+                {m.premium && (
+                  <span class="mb-1 inline-flex rounded-sm bg-gradient-to-r from-[#C9A045] to-[#F1D58A] px-2 py-0.5 text-[10px] font-bold tracking-[0.2em] text-ink">PREMIUM</span>
                 )}
-                <span class:list={['block font-mincho text-ink', m.popular ? 'text-[16px] font-semibold' : 'text-[15px]']}>{m.name}</span>
-                <span class="block truncate text-xs text-inksoft">{m.tagline}</span>
+                <span class:list={['block font-mincho', m.premium ? 'text-[16px] font-semibold text-white' : 'text-[15px] text-ink']}>{m.name}</span>
+                <span class:list={['block truncate text-xs', m.premium ? 'text-white/70' : 'text-inksoft']}>{m.tagline}</span>
                 {(m.price || m.duration) && (
-                  <span class="mt-0.5 block text-[11px] text-ember">{[m.duration, m.price].filter(Boolean).join(' ・ ')}</span>
+                  <span class:list={['mt-0.5 block text-[11px]', m.premium ? 'text-[#F1D58A]' : 'text-ember']}>{[m.duration, m.price].filter(Boolean).join(' ・ ')}</span>
                 )}
               </span>
-              <span class="flex-none whitespace-nowrap text-xs text-sun">詳細へ →</span>
+              <span class:list={['flex-none whitespace-nowrap text-xs', m.premium ? 'text-[#F1D58A]' : 'text-sun']}>詳細へ →</span>
             </a>
           ))}
           <a href={`/courses/${group.slug}`}

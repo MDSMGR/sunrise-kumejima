@@ -5,15 +5,15 @@ export default {
     extend: {
       colors: {
         // A案：ロゴ由来の暖色一本（明朝×クリーム）
-        paper: '#F7EFDB',   // 背景・紙のクリーム
-        cream: '#FBF6E9',   // セクション面
-        card: '#FFFDF7',    // カード
+        paper: '#FFFFFF',   // 背景・紙のクリーム
+        cream: '#F5F4F0',   // セクション面
+        card: '#FFFFFF',    // カード
         ink: '#2F2419',     // 本文の墨
-        inksoft: '#796550', // やわらかい墨
+        inksoft: '#5E4D3C', // やわらかい墨
         sun: '#E8821C',     // サンライズ橙（主役・CTA）
         gold: '#F3B83A',    // モーニング金（差し色）
         ember: '#BF5018',   // 夕陽のテラコッタ（締め）
-        line: 'rgba(47,36,25,0.12)',
+        line: 'rgba(47,36,25,0.18)',
       },
       fontFamily: {
         mincho: ['"Noto Serif JP"', '"Hiragino Mincho ProN"', '"Yu Mincho"', 'serif'],
