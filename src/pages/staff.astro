@@ -23,6 +23,7 @@ const guide = staff[0];
         <div>
           <p class="eyebrow">Representative guide</p>
           <h2 class="mt-2 font-mincho text-4xl tracking-wide2 text-ink">{guide.name}</h2>
+          {guide.career && <p class="mt-3 inline-flex rounded-full border border-sun px-4 py-1 text-sm font-medium text-ember">{guide.career}</p>}
 
           <blockquote class="mt-7 border-l-2 border-sun pl-5">
             {guide.comment.split('\n').map((line) => (

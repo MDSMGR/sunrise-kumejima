@@ -139,10 +139,10 @@ const gallery = [...galleryPool].sort(() => Math.random() - 0.5).slice(0, 8);
       <div class="absolute inset-0 opacity-20" aria-hidden="true" style="background-image:radial-gradient(circle at 20% 20%,#fff 0,transparent 40%),radial-gradient(circle at 80% 70%,#fff 0,transparent 35%)"></div>
       <div class="relative">
         <h2 class="h-display text-3xl text-white sm:text-4xl">久米島の海で、待っています</h2>
-        <p class="mx-auto mt-4 max-w-md text-white/90">ご予約・ご相談は LINE またはお問い合わせフォームから。<br class="hidden sm:block">空き状況をすぐにご案内します。</p>
+        <p class="mx-auto mt-4 max-w-md text-white/90">ご予約・ご相談は 公式LINE またはお電話で。<br class="hidden sm:block">空き状況をすぐにご案内します。</p>
         <div class="mt-8 flex flex-wrap justify-center gap-3">
           <a href={site.line} target="_blank" rel="noopener" class="btn bg-white text-sun shadow-lift hover:-translate-y-0.5">LINEで予約・相談</a>
-          <a href="/contact" class="btn border border-white/60 text-white hover:bg-white/10">フォームで問い合わせ</a>
+          <a href={`tel:${site.tel}`} class="btn border border-white/60 text-white hover:bg-white/10">電話で予約</a>
         </div>
       </div>
     </div>

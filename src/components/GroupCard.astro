@@ -27,7 +27,7 @@ const bodyId = `grp-${group.slug}`;
   <div data-swipe class="course-swipe -mx-6 flex snap-x snap-mandatory gap-3 overflow-x-auto px-6 pb-1">
     {members.map((m) => (
       <a href={`/courses/${m.slug}`}
-         class:list={['shrink-0 basis-[86%] snap-start overflow-hidden rounded-2xl', m.premium ? 'border-2 border-[#C9A045] bg-ink' : 'border border-line bg-card']}>
+         class:list={['shrink-0 basis-[86%] snap-start overflow-hidden rounded-2xl', m.premium ? 'border-2 border-[#C9A045] bg-gradient-to-br from-[#0B2545] via-[#102E54] to-[#1B3F6B]' : 'border border-line bg-card']}>
         <div class="relative h-44 overflow-hidden">
           <img src={m.image} alt={m.name} class="h-full w-full object-cover" style={`object-position:${m.imagePos ?? 'center 40%'}`} loading="lazy" />
           {m.premium && <span class="absolute left-3 top-3 inline-flex items-center gap-1 rounded-sm bg-gradient-to-r from-[#C9A045] to-[#F1D58A] px-2.5 py-0.5 text-[10px] font-bold tracking-[0.2em] text-ink shadow-soft">PREMIUM</span>}
@@ -85,7 +85,7 @@ const bodyId = `grp-${group.slug}`;
                class:list={[
                  'flex items-center justify-between gap-3 rounded-xl transition-colors',
                  m.premium
-                   ? 'border-2 border-[#C9A045] bg-ink px-4 py-3.5 hover:bg-ink/90'
+                   ? 'border-2 border-[#C9A045] bg-gradient-to-br from-[#0B2545] via-[#102E54] to-[#1B3F6B] px-4 py-3.5 hover:brightness-110'
                    : 'border border-line bg-white px-4 py-3 hover:bg-cream',
                ]}>
               <span class="min-w-0">
