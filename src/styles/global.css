@@ -73,6 +73,9 @@ textarea:focus-visible, select:focus-visible {
     border-top: 3px solid theme('colors.sea');
   }
   .rule-full-bold::before { border-top: 3px solid theme('colors.sea'); }
+  /* 「全ツアーはこちら」の直後の1つ目のカテゴリーには線を引かない（見出しの上の線だけにする） */
+  .tours-grid > .rule-full:first-child::before { display: none; }
+  .tours-grid > .rule-full:first-child { padding-top: 0; }
 
   /* 画面幅いっぱいに広げる（.wrap の外で使う） */
   .fullbleed {

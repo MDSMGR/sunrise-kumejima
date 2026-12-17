@@ -14,7 +14,7 @@ export default {
         gold: '#F3B83A',    // モーニング金（差し色）
         ember: '#BF5018',   // 夕陽のテラコッタ（締め）
         line: 'rgba(232,130,28,0.8)',  // 枠線はオレンジ
-        sea: '#0A8FC2',     // 海の青（区切り線・見出しの線）
+        sea: '#E8821C',     // 区切り線・見出しの線（オレンジ。旧: 青）
       },
       fontFamily: {
         mincho: ['"Noto Serif JP"', '"Hiragino Mincho ProN"', '"Yu Mincho"', 'serif'],
