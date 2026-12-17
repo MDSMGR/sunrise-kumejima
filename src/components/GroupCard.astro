@@ -24,10 +24,10 @@ const bodyId = `grp-${group.slug}`;
     スワイプで{n}プランを見る
   </p>
 
-  <div data-swipe class="course-swipe -mx-6 flex snap-x snap-mandatory gap-3 overflow-x-auto px-6 pb-1">
+  <div data-swipe class="course-swipe -mx-6 flex snap-x snap-mandatory gap-3 overflow-x-auto px-6 pb-5 pt-1">
     {members.map((m) => (
       <a href={`/courses/${m.slug}`}
-         class:list={['shrink-0 basis-[86%] snap-start overflow-hidden rounded-2xl', m.premium ? 'border-2 border-[#C9A045] bg-gradient-to-br from-[#0B2545] via-[#102E54] to-[#1B3F6B]' : 'border border-line bg-card']}>
+         class:list={['shrink-0 basis-[86%] snap-start overflow-hidden rounded-2xl', m.premium ? 'border-2 border-[#C9A045] bg-gradient-to-br from-[#0B2545] via-[#102E54] to-[#1B3F6B]' : 'bg-card shadow-[0_8px_24px_-12px_rgba(47,36,25,0.45)]']}>
         <div class="relative h-44 overflow-hidden">
           <img src={m.image} alt={m.name} class="h-full w-full object-cover" style={`object-position:${m.imagePos ?? 'center 40%'}`} loading="lazy" />
           {m.premium && <span class="absolute left-3 top-3 inline-flex items-center gap-1 rounded-sm bg-gradient-to-r from-[#C9A045] to-[#F1D58A] px-2.5 py-0.5 text-[10px] font-bold tracking-[0.2em] text-ink shadow-soft">PREMIUM</span>}

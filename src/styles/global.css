@@ -70,7 +70,7 @@ textarea:focus-visible, select:focus-visible {
   .rule-full, .rule-full-bold { position: relative; }
   .rule-full::before, .rule-full-bold::before {
     content: ''; position: absolute; top: 0; left: 50%; width: 100vw; margin-left: -50vw;
-    border-top: 1px solid theme('colors.sea');
+    border-top: 3px solid theme('colors.sea');
   }
   .rule-full-bold::before { border-top: 3px solid theme('colors.sea'); }
 

@@ -16,7 +16,7 @@ const pos = course.imagePos ?? 'center 40%';
 {/* ===== モバイル：ツアー名をカードの外に（グループと統一） ===== */}
 <a href={`/courses/${course.slug}`} class="rule-full group block pt-6 sm:hidden">
   <PlanHeading tag={course.tag} name={course.name} tagline={course.tagline} popular={course.popular} />
-  <div class="overflow-hidden rounded-2xl border border-line bg-card">
+  <div class="overflow-hidden rounded-2xl bg-card shadow-[0_8px_24px_-12px_rgba(47,36,25,0.45)]">
     <div class="relative h-52 overflow-hidden">
       {course.image
         ? <img src={course.image} alt={`${course.name}の様子`} class="h-full w-full object-cover" style={`object-position:${pos}`} loading="lazy" />
